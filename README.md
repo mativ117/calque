@@ -8,14 +8,14 @@ Un seul fichier d’entrée, aucun choix de mode, aucune entrée Word. Le traite
 
 ## Ce que cette version fait
 
-- PDF jusqu’à 150 pages, fichier jusqu’à 50 Mo ; PNG/JPEG jusqu’à 40 millions de pixels. Vérification du format par le contenu, refus des documents illisibles ou protégés.
+- PDF jusqu’à 150 pages, fichier jusqu’à 50 Mo ; chaque côté d’une page PDF doit mesurer entre 2,54 et 55,88 cm. PNG/JPEG jusqu’à 40 millions de pixels. Vérification du format par le contenu, refus des documents illisibles ou protégés.
 - Extraction du texte des PDF. Lecture automatique des pages sans texte exploitable, y compris les PDF mixtes. Les encodages manifestement invalides déclenchent aussi la lecture de la page rendue.
 - Reconnaissance simultanée français, anglais et néerlandais. La langue du site ne limite pas celle du document et le contenu n’est pas traduit. Interface, erreurs, alertes et notes Word dans les trois langues.
 - Lecture des images avec orientation EXIF du navigateur ; commandes pour tourner chaque page avant conversion. Ajustement du contraste lorsque les niveaux s’y prêtent, correction de légère inclinaison par Tesseract et essais de quarts de tour si la première lecture est peu convaincante. Ces corrections ne sont ni systématiques ni garanties.
 - Alertes heuristiques pour page sombre, faible contraste, flou possible et petite image. Les seuils sont des indications, pas des mesures de fidélité certifiées.
 - Mots reconnus avec une confiance inférieure à 85/100 (ou sans score valide) surlignés en jaune. Page sans texte reconnue signalée explicitement.
 - Texte natif regroupé en paragraphes Word continus : tailles, couleurs et styles conservés par portion de texte. Les lignes enveloppées sont réunies ; les colonnes utilisent un tableau de mise en page sans bordures, sans cadres ni petites zones de texte. Les photos et dessins isolables deviennent des objets image Word distincts, placés sur leur page, avec masques, recadrages et rotations intégrés dans les pixels. Les fonds et traits restants gardent une couche image séparée. Une petite photo ne déclenche plus la reconnaissance de toute la page. Le texte contenu uniquement dans une petite illustration peut manquer.
-- Alertes dans le bilan et les commentaires Word, sans ajout dans le contenu des pages. Annotations et champs signalés.
+- Alertes dans le bilan et les commentaires Word. Sur une page lue comme une image, si aucune ligne de texte n’est récupérée, un message visible est aussi ajouté au Word ; les autres alertes ne sont pas ajoutées au contenu des pages. Annotations et champs signalés.
 - Comparaison page par page : **original rendu** à gauche, **texte récupéré** à droite, avec mots incertains surlignés. Ce panneau ne simule pas la mise en page de Microsoft Word. Une rotation après conversion invalide le résultat pour le recréer avec le réglage.
 - Vérification du ZIP/CRC, des fichiers Word requis, du XML et d’une section de sortie par page source avant d’offrir le téléchargement. Une erreur de structure empêche le téléchargement.
 
@@ -35,7 +35,7 @@ La vérification de structure ne certifie ni la pagination réelle après ouvert
 - Au plus 16 groupes isolés par page PDF ; les très grands fonds, filets et groupes supplémentaires restent dans le fond. Les limites déclenchent une alerte lorsque détectées.
 - Pour les scans, détection conservatrice de régions graphiques après exclusion des mots reconnus, au plus 8 régions par page. Les illustrations sont découpées dans l’image d’origine. Après une correction automatique de légère inclinaison, l’extraction de visuels est omise pour éviter une découpe décalée. Les alertes de scan expliquent les omissions possibles.
 - Les images indépendantes compatibles sont désormais placées dans le flux ; les superpositions complexes restent liées à leur page et placées derrière le texte. Word permet de les sélectionner, notamment via son volet de sélection. Les ajouts importants peuvent modifier la pagination ; vérifier le placement des objets et les fonds.
-- Avertissements contextuels dans le bilan et les commentaires Word, descriptions alternatives des images dans les trois langues. Aucun avertissement ajouté au contenu visible des pages.
+- Avertissements contextuels dans le bilan et les commentaires Word, descriptions alternatives des images dans les trois langues. Le message de page sans texte reconnu est l’exception visible décrite ci-dessus.
 
 ## Confidentialité et sécurité
 
